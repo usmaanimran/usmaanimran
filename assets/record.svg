@@ -7,8 +7,7 @@
 <path d="M5.5 212.5V220.5H13.5" fill="none" stroke="#959ba5" stroke-width="1"/>
 <path d="M840.5 212.5V220.5H832.5" fill="none" stroke="#959ba5" stroke-width="1"/>
 <g aria-label="[ 04 // RECORD ]" fill="#e9e6de" transform="translate(24 27) scale(0.012 -0.012)"><use href="#b5b" x="0"/><use href="#b30" x="1366.67"/><use href="#b34" x="2050"/><use href="#b2f" x="3416.67"/><use href="#b2f" x="4100"/><use href="#b52" x="5466.67"/><use href="#b45" x="6150"/><use href="#b43" x="6833.33"/><use href="#b4f" x="7516.67"/><use href="#b52" x="8200"/><use href="#b44" x="8883.33"/><use href="#b5d" x="10250"/></g>
-<g aria-label="4 ENTRIES" fill="#767d89" transform="translate(754.6 27) scale(0.011 -0.011)"><use href="#a34" x="0"/><use href="#a45" x="1381.82"/><use href="#a4e" x="2072.73"/><use href="#a54" x="2763.64"/><use href="#a52" x="3454.55"/><use href="#a49" x="4145.45"/><use href="#a45" x="4836.36"/><use href="#a53" x="5527.27"/></g>
-<path d="M168.2 23.5H739.6" fill="none" stroke="#2b313a" stroke-width="1"/>
+<path d="M168.2 23.5H822" fill="none" stroke="#2b313a" stroke-width="1"/>
 <g aria-label="EVENT" fill="#767d89" transform="translate(66 68) scale(0.011 -0.011)"><use href="#a45" x="0"/><use href="#a56" x="690.91"/><use href="#a45" x="1381.82"/><use href="#a4e" x="2072.73"/><use href="#a54" x="2763.64"/></g>
 <g aria-label="TYPE" fill="#767d89" transform="translate(330 68) scale(0.011 -0.011)"><use href="#a54" x="0"/><use href="#a59" x="690.91"/><use href="#a50" x="1381.82"/><use href="#a45" x="2072.73"/></g>
 <g aria-label="RESULT" fill="#767d89" transform="translate(777.4 68) scale(0.011 -0.011)"><use href="#a52" x="0"/><use href="#a45" x="690.91"/><use href="#a53" x="1381.82"/><use href="#a55" x="2072.73"/><use href="#a4c" x="2763.64"/><use href="#a54" x="3454.55"/></g>

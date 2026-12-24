@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="113.33" height="64" viewBox="0 0 113.33 64" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="54" viewBox="0 0 170 54" preserveAspectRatio="none">
 <defs><path id="a2197" d="M190 550H500V240H428V427L148 147L97 198L377 478H190Z"/><path id="a5b" d="M225 -138V760H505V698H294V-76H505V-138Z"/><path id="a5d" d="M375 760V-138H95V-76H306V698H95V760Z"/><path id="b44" d="M82 698H290Q424 698 488 609Q553 520 553 349Q553 178 488 89Q424 0 290 0H82ZM283 92Q360 92 398 144Q435 195 435 291V407Q435 503 398 554Q360 606 283 606H193V92Z"/><path id="b45" d="M86 0V698H523V604H198V401H511V307H198V94H523V0Z"/><path id="b49" d="M80 0V85H244V613H80V698H520V613H356V85H520V0Z"/><path id="b4b" d="M274 321 190 216V0H78V698H190V364H195L280 480L451 698H580L350 404L589 0H461Z"/><path id="b4c" d="M108 0V698H220V94H538V0Z"/><path id="b4e" d="M179 537H170V0H72V698H216L421 161H430V698H528V0H384Z"/></defs>
-<path fill="#0b0e13" d="M-4 -4H117.33V68H-4z"/>
-<path d="M0 63.5H113.33M.5 0V64" fill="none" stroke="#2b313a" stroke-width="1"/>
-<path d="M5.5 50.5V58.5H13.5" fill="none" stroke="#959ba5" stroke-width="1"/>
-<path d="M0 .5H113.33" fill="none" stroke="#2b313a" stroke-width="1"/>
-<g aria-label="LINKEDIN" fill="#e9e6de" transform="translate(30.27 28) scale(0.011 -0.011)"><use href="#b4c" x="0"/><use href="#b49" x="600"/><use href="#b4e" x="1200"/><use href="#b4b" x="1800"/><use href="#b45" x="2400"/><use href="#b44" x="3000"/><use href="#b49" x="3600"/><use href="#b4e" x="4200"/></g>
-<g aria-label="[↗]" fill="#959ba5" transform="translate(45.87 48) scale(0.012 -0.012)"><use href="#a5b" x="0"/><use href="#a2197" x="600"/><use href="#a5d" x="1200"/></g>
+<path fill="#0b0e13" d="M-4 -4H174V58H-4z"/>
+<path d="M0 53.5H170M.5 0V54" fill="none" stroke="#2b313a" stroke-width="1"/>
+<path d="M5.5 40.5V48.5H13.5" fill="none" stroke="#959ba5" stroke-width="1"/>
+<path d="M0 .5H170" fill="none" stroke="#2b313a" stroke-width="1"/>
+<g aria-label="LINKEDIN" fill="#e9e6de" transform="translate(16 31) scale(0.011 -0.011)"><use href="#b4c" x="0"/><use href="#b49" x="600"/><use href="#b4e" x="1200"/><use href="#b4b" x="1800"/><use href="#b45" x="2400"/><use href="#b44" x="3000"/><use href="#b49" x="3600"/><use href="#b4e" x="4200"/></g>
+<g aria-label="[↗]" fill="#959ba5" transform="translate(132.4 31) scale(0.012 -0.012)"><use href="#a5b" x="0"/><use href="#a2197" x="600"/><use href="#a5d" x="1200"/></g>
 </svg>

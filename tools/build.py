@@ -35,11 +35,11 @@ RECORD = [  # event, type, result
     ("CyberQuest 2026", "CTF", "26th"),
     ("ModelX", "AI/ML", "University finalist"),
 ]
-CHANNELS = [("linkedin", "LINKEDIN", "↗"), ("releases", "SUZEU RELEASES", "↓"), ("source", "SOURCE", "↗")]
+CHANNELS = [("linkedin", "LINKEDIN", "↗"), ("releases", "SUZEU RELEASES", "↓")]
 
 # ── palette ──────────────────────────────────────────────────────────────────
 
-BG, BONE, ASH, SLATE, LINE, RED = "#0b0e13", "#e9e6de", "#959ba5", "#767d89", "#2b313a", "#c4483d"
+BG, BONE, ASH, SLATE, LINE = "#0b0e13", "#e9e6de", "#959ba5", "#767d89", "#2b313a"
 
 # ── drawing ──────────────────────────────────────────────────────────────────
 
@@ -53,7 +53,7 @@ def n(v):
 
 class Panel:
     def __init__(self, w, h, edges="tblr"):
-        self.w, self.h, self.body, self.used, self.css = w, h, [], {}, ""
+        self.w, self.h, self.body, self.used = w, h, [], {}
         # bleeds past the edge so stacked panels never show a seam
         self.add(f'<path fill="{BG}" d="M-4 -4H{n(w + 4)}V{h + 4}H-4z"/>')
         r, b = w - .5, h - .5
@@ -84,23 +84,17 @@ class Panel:
         self.add(f'<g aria-label="{s}" fill="{fill}" transform="translate({n(x)} {n(y)}) scale({k} -{k})">{"".join(uses)}</g>')
         return x + width
 
-    def head(self, number, title, note, pad):
+    def head(self, number, title, pad):
         small = self.w == NARROW
         end = self.text(pad, 27, f"[ {number} // {title} ]", 11 if small else 12, BONE, 500, track=.4 if small else 1)
-        start = self.w - pad
-        if note:
-            start -= len(note) * (6.3 if small else 7.6) + 14
-            self.text(self.w - pad, 27, note, 10.5 if small else 11, SLATE, anchor="end", track=0 if small else 1)
-        if start - end > 30:
-            self.path(f"M{n(end + 14)} 23.5H{n(start)}", LINE)
+        self.path(f"M{n(end + 14)} 23.5H{n(self.w - pad)}", LINE)
 
     def save(self, name, wide=None):
         defs = "".join(f'<path id="{i}" d="{d}"/>' for i, d in sorted(self.used.items()))
-        css = f"\n<style>{self.css}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>" if self.css else ""
         suffix = "" if (self.w == WIDE if wide is None else wide) else "-narrow"
         (ROOT / "assets" / f"{name}{suffix}.svg").write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{n(self.w)}" height="{self.h}" viewBox="0 0 {n(self.w)} {self.h}" preserveAspectRatio="none">'
-            f"{css}\n<defs>{defs}</defs>\n" + "\n".join(self.body) + "\n</svg>\n", encoding="utf-8", newline="\n")
+            f"\n<defs>{defs}</defs>\n" + "\n".join(self.body) + "\n</svg>\n", encoding="utf-8", newline="\n")
 
 
 # ── hero ─────────────────────────────────────────────────────────────────────
@@ -126,83 +120,62 @@ def polar(r, deg):
 
 def hero(w):
     wide = w == WIDE
-    h, cx, cy, s, pad = (580, 423, 168, 1, 28) if wide else (452, 170, 138, .7, 16)
+    h, cx, cy, s, pad = (584, 423, 178, 1, 28) if wide else (440, 170, 121, .7, 16)
     bar = h - (62 if wide else 74)
     p = Panel(w, h)
-    p.css = (".w path{animation:d 9s ease-in-out calc(var(--i)*-.6s) infinite}@keyframes d{50%{opacity:.35}}"
-             ".r{animation:r 240s linear infinite}.q{animation:r 180s linear infinite reverse}@keyframes r{to{transform:rotate(360deg)}}"
-             f".s{{animation:s 14s linear infinite}}@keyframes s{{0%{{transform:translateY(-90px)}}70%,to{{transform:translateY({bar}px)}}}}"
-             ".b{animation:b 3.2s ease-in-out infinite}@keyframes b{50%{opacity:.25}}")
     slope, y0, y1 = .6, cy + 78 * s, cy + 300 * s
-    cell = w / (18 if wide else 10)
-    p.add(f'<defs><radialGradient id="glow"><stop stop-color="#aab4c4" stop-opacity=".17"/><stop offset=".45" stop-color="#7d8899" stop-opacity=".05"/><stop offset="1" stop-color="#7d8899" stop-opacity="0"/></radialGradient>'
-          f'<linearGradient id="sweep" x2="0" y2="1"><stop stop-color="{BONE}" stop-opacity="0"/><stop offset="1" stop-color="{BONE}" stop-opacity=".05"/></linearGradient>'
-          f'<pattern id="grid" width="{n(cell)}" height="{n(cell)}" patternUnits="userSpaceOnUse"><path d="M0 .5H{n(cell)}M.5 0V{n(cell)}" stroke="{BONE}" stroke-opacity=".045"/></pattern>'
-          f'<pattern id="crt" width="4" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5H4" stroke="{BONE}" stroke-opacity=".028"/></pattern>'
-          f'<mask id="sky"><path fill="#fff" d="M0 0H{w}V{h}H0z"/><path d="M{cx} {n(cy)}L{n(cx + (h - cy) * slope * 1.09)} {h}H{n(cx - (h - cy) * slope * 1.09)}z"/><circle cx="{cx}" cy="{cy}" r="{n(66 * s)}" fill="#fff"/></mask>'
-          f'<clipPath id="frame"><path d="M1 1H{w - 1}V{bar}H1z"/></clipPath></defs>')
-    p.add(f'<g clip-path="url(#frame)"><path fill="url(#grid)" d="M0 0H{w}V{bar}H0z"/><circle cx="{cx}" cy="{cy}" r="{n(300 * s)}" fill="url(#glow)"/>')
+    edge = slope * 1.09  # the pyramid's outline sits just outside the water
+    p.add(f'<defs><mask id="sky"><path fill="#fff" d="M0 0H{w}V{h}H0z"/><path d="M{cx} {cy}L{n(cx + (h - cy) * edge)} {h}H{n(cx - (h - cy) * edge)}z"/>'
+          f'<circle cx="{cx}" cy="{cy}" r="{n(67 * s)}" fill="#fff"/></mask></defs>')
 
-    # orbits, eye and reticle: everything here gives way to the pyramid
+    # rings, dial and eye: all of it gives way to the pyramid
+    p.add(f'<g mask="url(#sky)"><g transform="translate({cx} {cy})" fill="none" stroke="{BONE}">')
+    for r, o in ((66, .6), (92, .3), (150, .16)):
+        p.add(f'<circle r="{n(r * s)}" stroke-opacity="{o}"/>')
+    for r, size, pitch, mark, o in ((97, 5, 5, .7, .45), (100, 11, 45, .8, .85)):  # minor and major marks
+        p.add(f'<circle r="{n(r * s)}" stroke-opacity="{o}" stroke-width="{n(size * s)}" pathLength="360" stroke-dasharray="{mark} {n(pitch - mark)}" stroke-dashoffset="{mark / 2}"/>')
     lid, half = 104 * s, 226 * s
     bow = (half ** 2 + lid ** 2) / (2 * lid)
-    p.add(f'<g mask="url(#sky)"><g transform="translate({cx} {cy})" fill="none" stroke="{BONE}">')
-    for r, o in ((66, .5), (92, .22), (150, .13), (212, .1), (286, .07)):
-        p.add(f'<circle r="{n(r * s)}" stroke-opacity="{o}"/>')
-    p.add(f'<circle r="{n(97 * s)}" stroke-opacity=".4" stroke-width="{n(5 * s)}" pathLength="360" stroke-dasharray=".7 4.3" stroke-dashoffset=".35"/>')
-    p.add(f'<circle r="{n(100 * s)}" stroke-opacity=".75" stroke-width="{n(11 * s)}" pathLength="360" stroke-dasharray=".8 29.2" stroke-dashoffset=".4"/>')
-    for q in (1, -1):  # two lids, drawn only near the corners
-        p.add(f'<path stroke-opacity=".34" pathLength="100" stroke-dasharray="21 58 21 0" d="M{n(-half)} 0A{n(bow)} {n(bow)} 0 0 {(q + 1) // 2} {n(half)} 0"/>')
-    bits = "".join(f"{ord(c):08b}" for c in ORBIT)
+    for sweep in (0, 1):  # two lids, drawn only near the corners
+        p.add(f'<path stroke-opacity=".42" pathLength="100" stroke-dasharray="21 58 21 0" d="M{n(-half)} 0A{n(bow)} {n(bow)} 0 0 {sweep} {n(half)} 0"/>')
+    if wide:
+        p.add(f'<path stroke-opacity=".2" d="M{n(half)} 0H{cx - pad}M{n(-half)} 0H{pad - cx}"/>')
+    bits = "".join(f"{ord(c):08b}" for c in ORBIT)  # clockwise from the dot at the top
     arc, r = 360 / len(bits), 124 * s
     d = "".join(f"M{polar(r, i * arc + .8)}A{n(r)} {n(r)} 0 0 1 {polar(r, (i + 1) * arc - .8)}" for i, b in enumerate(bits) if b == "1")
-    p.add(f'<g class="r"><path stroke-opacity=".42" stroke-width="{n(2.4 * s)}" d="{d}"/><circle r="{n(1.8 * s)}" cy="{n(-r - 7 * s)}" fill="{BONE}" fill-opacity=".8" stroke="none"/></g>')
-    inner, reach = 142 * s, (cx - pad - 8 if wide else cx - 14)
-    ticks = "".join(f"M{q * x:.0f} -{t}V{t}" for q in (1, -1) for i, x in enumerate(range(int(half + 22 * s), int(reach), 11)) for t in ((4 if i % 4 == 0 else 2),))
-    p.add(f'<path stroke-opacity=".32" d="M{n(half + 8 * s)} 0H{n(reach)}M{n(-half - 8 * s)} 0H{n(-reach)}M0 {n(-inner)}V{n(-cy + 16)}{ticks}"/>')
-    p.add("</g></g>")
+    p.add(f'<path stroke-opacity=".55" stroke-width="{n(2.4 * s)}" d="{d}"/><circle r="{n(1.8 * s)}" cy="{n(-r - 8 * s)}" fill="{BONE}" stroke="none"/>')
 
     # aperture and moon
-    p.add(f'<g transform="translate({cx} {cy})"><g class="q" fill="none" stroke="{BONE}" stroke-opacity=".42">')
     ri, ro = 41 * s, 66 * s
     lean = math.degrees(math.acos(ri / ro))
-    p.add(f'<path d="{"".join(f"M{polar(ro, a)}L{polar(ri, a + lean)}" for a in range(0, 360, 40))}"/></g>')
+    p.add(f'<path stroke-opacity=".5" d="{"".join(f"M{polar(ro, a)}L{polar(ri, a + lean)}" for a in range(0, 360, 45))}"/></g></g>')
     r1, r2, o = 28 * s, 25.2 * s, 1.7 * s
-    p.add(f'<circle r="{n(34 * s)}" fill="{BG}"/><path fill="{BONE}" fill-rule="evenodd" d="M{n(-r1)} 0a{n(r1)} {n(r1)} 0 1 0 {n(2 * r1)} 0a{n(r1)} {n(r1)} 0 1 0 {n(-2 * r1)} 0z'
-          f'M{n(-r2 - .8 * s)} {n(-o)}a{n(r2)} {n(r2)} 0 1 0 {n(2 * r2)} 0a{n(r2)} {n(r2)} 0 1 0 {n(-2 * r2)} 0z"/></g>')
+    p.add(f'<path transform="translate({cx} {cy})" fill="{BONE}" fill-rule="evenodd" d="M{n(-r1)} 0a{n(r1)} {n(r1)} 0 1 0 {n(2 * r1)} 0a{n(r1)} {n(r1)} 0 1 0 {n(-2 * r1)} 0z'
+          f'M{n(-r2 - .8 * s)} {n(-o)}a{n(r2)} {n(r2)} 0 1 0 {n(2 * r2)} 0a{n(r2)} {n(r2)} 0 1 0 {n(-2 * r2)} 0z"/>')
 
     # the water
-    rows, y, last = [], y0, len(WATER) - 1
-    gaps = [9.5 + 8.5 * i / last for i in range(last)]
+    y, last = y0, len(WATER) - 1
+    gaps = [9.5 + 8.5 * i / last for i in range(last)] + [0]
     fit = (y1 - y0) / sum(gaps)
+    p.add(f'<g fill="none" stroke="{BONE}">')
     for i, c in enumerate(WATER):
         half_row, (length, dash) = (y - cy) * slope, morse_dash(c)
-        rows.append(f'<path style="--i:{i}" d="M{n(cx - half_row)} {n(y)}h{n(2 * half_row)}" pathLength="{length}" stroke-dasharray="{dash}" stroke-width="{n((1.1 + 1.7 * i / last) * (1 if wide else .85))}"/>')
-        if i in (3, 7, 11, 15):
-            p.text(cx + half_row * 1.09 + 10 * s, y + 3, f"{i + 1:02}", 9 if wide else 8, SLATE)
-        y += gaps[i] * fit if i < last else 0
-    p.add(f'<g class="w" fill="none" stroke="{BONE}">{"".join(rows)}</g>')
-    foot = y1 + 16 * s
-    a, b = (y0 - 8 * s - cy) * slope * 1.09, (foot - cy) * slope * 1.09
-    p.path(f"M{n(cx - a)} {n(y0 - 8 * s)}L{n(cx - b)} {n(foot)}H{n(cx + b)}L{n(cx + a)} {n(y0 - 8 * s)}", BONE, 1, ' stroke-opacity=".26"')
-    p.add(f'<g class="s"><path fill="url(#sweep)" d="M0 0H{w}V90H0z"/><path stroke="{BONE}" stroke-opacity=".16" d="M0 90H{w}"/></g>')
-    p.add(f'<path fill="url(#crt)" d="M0 0H{w}V{bar}H0z"/></g>')
+        p.add(f'<path d="M{n(cx - half_row)} {n(y)}h{n(2 * half_row)}" pathLength="{length}" stroke-dasharray="{dash}" stroke-width="{n((1.1 + 1.7 * i / last) * (1 if wide else .85))}"/>')
+        y += gaps[i] * fit
+    p.add("</g>")
+    top, foot = y0 - 8 * s, y1 + 16 * s
+    a, b = (top - cy) * edge, (foot - cy) * edge
+    p.path(f"M{n(cx - a)} {n(top)}L{n(cx - b)} {n(foot)}H{n(cx + b)}L{n(cx + a)} {n(top)}", BONE, 1, ' stroke-opacity=".34"')
 
-    # telemetry and title block
-    size, t = (11, .8) if wide else (9.5, 0)
-    top = 36 if wide else 26
-    p.text(pad, top, "COLOMBO // 06.92°N 79.86°E" if wide else "06.92°N 79.86°E", size, ASH, track=t)
-    end = p.w - pad
-    p.text(end, top, "ACCESS: PUBLIC", size, ASH, anchor="end", track=t)
-    p.add(f'<circle class="b" cx="{n(end - 14 * (size * .6 + t) - 8)}" cy="{n(top - size * .35)}" r="{3 if wide else 2.6}" fill="{RED}"/>')
-    p.path(f"M0 {bar + .5}H{w}", LINE)
+    # title block
+    p.path(f"M{pad} {bar + .5}H{w - pad}", LINE)
     if wide:
-        p.text(cx, bar + 39, "USMAAN IMRAN", 20, BONE, 500, "middle", 11)
+        p.text(cx, bar + 38, "USMAAN IMRAN", 20, BONE, 500, "middle", 11)
     else:
         p.text(cx, bar + 33, "USMAAN IMRAN", 15, BONE, 500, "middle", 8)
-    low = bar + (36 if wide else 58)
-    p.text(pad, low, "OPENED 2024.05.24", size, SLATE, track=t)
-    p.text(end, low, "SIGNAL: 16 ROWS", size, SLATE, anchor="end", track=t)
+    low, size, track = (bar + 35, 11, .8) if wide else (bar + 57, 9.5, 0)
+    p.text(pad, low, "COLOMBO", size, SLATE, track=track)
+    p.text(w - pad, low, "OPENED 2024.05.24", size, SLATE, anchor="end", track=track)
     p.save("hero")
 
 
@@ -211,22 +184,17 @@ def hero(w):
 def dossier(w):
     wide = w == WIDE
     lines = sum(1 if wide else len(v) for _, v in DOSSIER)
-    p = Panel(w, 190 if wide else 132 + 23 * lines)
-    p.css = ".c{animation:c 1.3s steps(1) infinite}@keyframes c{50%{opacity:0}}"
+    p = Panel(w, 182 if wide else 118 + 23 * lines)
     pad = 24 if wide else 16
-    p.head("01", "DOSSIER", "1 SUBJECT", pad)
+    p.head("01", "DOSSIER", pad)
     if wide:
-        p.text(pad, 82, "$ whoami", 14, ASH)
-        p.text(pad, 118, USER, 26, BONE, 500)
-        end = p.text(pad, 154, "$", 14, ASH)
-        p.path("M282.5 62V164", LINE)
-        x, y, step, value_x, size = 312, 79, 27, 420, 14
+        p.text(pad, 119, USER, 26, BONE, 500)
+        p.path("M282.5 60V160", LINE)
+        x, y, step, value_x, size = 312, 74, 27, 420, 14
     else:
-        p.text(pad, 66, "$ whoami", 12.5, ASH)
-        end = p.text(pad, 94, USER, 21, BONE, 500) - 2
-        p.path(f"M{pad} 110.5H{w - pad}", LINE)
-        x, y, step, value_x, size = pad, 135, 23, 84, 13
-    p.add(f'<rect class="c" x="{n(end + 8)}" y="{142 if wide else 78}" width="{8 if wide else 10}" height="{15 if wide else 18}" fill="{BONE}"/>')
+        p.text(pad, 73, USER, 21, BONE, 500)
+        p.path(f"M{pad} 93.5H{w - pad}", LINE)
+        x, y, step, value_x, size = pad, 119, 23, 84, 13
     for key, value in DOSSIER:
         end = p.text(x, y, key, 11 if wide else 10.5, SLATE, track=1)
         p.path(f"M{n(end + 9)} {y - 3.5}H{value_x - 10}", SLATE, 1, ' stroke-dasharray="1 5" stroke-opacity=".8"')
@@ -240,7 +208,7 @@ def index(w):
     wide = w == WIDE
     pad = 24 if wide else 16
     p = Panel(w, 42, "tlr")
-    p.head("02", "INDEX", f"{len(INDEX)} ENTRIES", pad)
+    p.head("02", "INDEX", pad)
     p.save("index-head")
     for i, (asset, _, label, line, language) in enumerate(INDEX, 1):
         p = Panel(w, 56 if wide else 66, "lr")
@@ -267,11 +235,10 @@ def release(w, r):
     wide = w == WIDE
     pad = 24 if wide else 16
     p = Panel(w, 206 if wide else 256)
-    p.css = ".b{animation:b 3.2s ease-in-out infinite}@keyframes b{50%{opacity:.25}}"
-    p.head("03", "RELEASE DROP — SUZEU", r["tag"] if wide else "", pad)
+    p.head("03", "RELEASE DROP — SUZEU", pad)
     bars = lambda x, y, gap, high: p.path("".join(f"M{n(x + i * gap)} {y}v-{n(2 + int(c, 16) / 15 * high)}" for i, c in enumerate(r["sha"])), ASH, 1, ' stroke-opacity=".75"')
     if wide:
-        p.add(f'<circle class="b" cx="{pad + 4}" cy="87" r="4" fill="{RED}"/>')
+        p.add(f'<path fill="{BONE}" d="M{pad} 83h8v8h-8z"/>')
         end = p.text(pad + 20, 97, "SUZEU", 29, BONE, 500, track=3)
         p.text(end + 16, 97, "// ANDROID CLIENT", 14, ASH, track=1)
         p.text(pad + 20, 126, "Music client for Android. Distributed as an APK.", 14, ASH)
@@ -286,7 +253,7 @@ def release(w, r):
             x = p.text(x, 184, value, 13, BONE) + 30
         bars(w - pad - 63 * 5, 187, 5, 14)
     else:
-        p.add(f'<circle class="b" cx="{pad + 4}" cy="65" r="3.6" fill="{RED}"/>')
+        p.add(f'<path fill="{BONE}" d="M{pad} 62h7v7h-7z"/>')
         end = p.text(pad + 18, 73, "SUZEU", 23, BONE, 500, track=2)
         p.text(end + 11, 73, "// ANDROID CLIENT", 11.5, ASH)
         p.text(pad, 99, "Music client for Android, as an APK.", 13, ASH)
@@ -306,7 +273,7 @@ def record(w):
     pad, step = (24, 34) if wide else (16, 46)
     top = 82 if wide else 46
     p = Panel(w, top + step * len(RECORD) + (8 if wide else 4))
-    p.head("04", "RECORD", f"{len(RECORD)} ENTRIES", pad)
+    p.head("04", "RECORD", pad)
     if wide:
         for x, label, anchor in ((66, "EVENT", "start"), (330, "TYPE", "start"), (w - pad, "RESULT", "end")):
             p.text(x, 68, label, 11, SLATE, anchor=anchor, track=1)
@@ -329,20 +296,16 @@ def channels(w):
     wide = w == WIDE
     pad = 24 if wide else 16
     p = Panel(w, 42, "tlr")
-    p.head("05", "CHANNELS", f"{len(CHANNELS)} OUT", pad)
+    p.head("05", "CHANNELS", pad)
     p.save("channels-head")
     cell = w / len(CHANNELS)
     for i, (asset, label, arrow) in enumerate(CHANNELS):
-        p = Panel(cell, 58 if wide else 64, "b" + ("l" if i == 0 else "") + ("r" if i == len(CHANNELS) - 1 else ""))
+        p = Panel(cell, 58 if wide else 54, "b" + ("l" if i == 0 else "") + ("r" if i == len(CHANNELS) - 1 else ""))
         p.path(f"M0 .5H{n(cell)}", LINE)
         if i:
             p.path(f"M.5 0V{p.h}", LINE)
-        if wide:
-            p.text(pad, 34, label, 13, BONE, 500, track=1)
-            p.text(cell - pad, 34, f"[{arrow}]", 14, ASH, anchor="end")
-        else:
-            p.text(cell / 2, 28, label, 11, BONE, 500, "middle")
-            p.text(cell / 2, 48, f"[{arrow}]", 12, ASH, anchor="middle")
+        p.text(pad, 34 if wide else 31, label, 13 if wide else 11, BONE, 500, track=1 if wide else 0)
+        p.text(cell - pad, 34 if wide else 31, f"[{arrow}]", 14 if wide else 12, ASH, anchor="end")
         p.save(f"channel-{asset}", wide)
 
 

@@ -19,7 +19,7 @@
 
 <p>
 <picture><source media="(max-width: 960px)" srcset="assets/channels-head-narrow.svg"><img src="assets/channels-head.svg" width="100%" align="top" alt="05, Channels"></picture>
-<a href="https://www.linkedin.com/in/usmaanimran"><picture><source media="(max-width: 960px)" srcset="assets/channel-linkedin-narrow.svg"><img src="assets/channel-linkedin.svg" width="33.33%" align="top" alt="LinkedIn"></picture></a><a href="https://github.com/usmaanimran/suzeu-releases/releases"><picture><source media="(max-width: 960px)" srcset="assets/channel-releases-narrow.svg"><img src="assets/channel-releases.svg" width="33.33%" align="top" alt="Suzeu releases"></picture></a><a href="https://github.com/usmaanimran/usmaanimran/blob/main/README.md?plain=1"><picture><source media="(max-width: 960px)" srcset="assets/channel-source-narrow.svg"><img src="assets/channel-source.svg" width="33.33%" align="top" alt="Source of this page"></picture></a>
+<a href="https://www.linkedin.com/in/usmaanimran"><picture><source media="(max-width: 960px)" srcset="assets/channel-linkedin-narrow.svg"><img src="assets/channel-linkedin.svg" width="50%" align="top" alt="LinkedIn"></picture></a><a href="https://github.com/usmaanimran/suzeu-releases/releases"><picture><source media="(max-width: 960px)" srcset="assets/channel-releases-narrow.svg"><img src="assets/channel-releases.svg" width="50%" align="top" alt="Suzeu releases"></picture></a>
 </p>
 
 <!-- nobody is nobody when nobody is there -->
