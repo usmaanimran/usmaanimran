@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 352" width="360" height="352" color="#f0f6fc" role="img" aria-label="Usmaan Imran">
+  <style>
+    .water path { animation: drift 9s ease-in-out calc(var(--i) * -.6s) infinite }
+    @keyframes drift { 50% { opacity: .35 } }
+    @media (prefers-reduced-motion: reduce) { .water path { animation: none } }
+  </style>
+
+  <!-- moon -->
+  <path fill="currentColor" fill-rule="evenodd" d="M156 52a24 24 0 1 0 48 0a24 24 0 1 0-48 0zM157.2 50.4a21.6 21.6 0 1 0 43.2 0a21.6 21.6 0 1 0-43.2 0z"/>
+
+  <!-- water -->
+  <g class="water" fill="none" stroke="currentColor">
+    <path style="--i:0" d="M150.9 104.0h58.2" pathLength="3" stroke-dasharray="3" stroke-width="0.90"/>
+    <path style="--i:1" d="M146.4 112.0h67.2" pathLength="5" stroke-dasharray="1 1 3" stroke-width="0.99"/>
+    <path style="--i:2" d="M141.6 120.5h76.7" pathLength="9" stroke-dasharray="1 1 3 1 1 1 1" stroke-width="1.07"/>
+    <path style="--i:3" d="M136.6 129.5h86.8" pathLength="9" stroke-dasharray="3 1 1 1 3" stroke-width="1.16"/>
+    <path style="--i:4" d="M131.3 139.0h97.4" pathLength="3" stroke-dasharray="1 1 1" stroke-width="1.25"/>
+    <path style="--i:5" d="M125.7 149.0h108.6" pathLength="5" stroke-dasharray="3 1 1" stroke-width="1.33"/>
+    <path style="--i:6" d="M119.8 159.5h120.4" pathLength="9" stroke-dasharray="3 1 3 1 1" stroke-width="1.42"/>
+    <path style="--i:7" d="M113.6 170.5h132.7" pathLength="3" stroke-dasharray="3" stroke-width="1.51"/>
+    <path style="--i:8" d="M107.2 182.0h145.6" pathLength="11" stroke-dasharray="3 1 3 1 3" stroke-width="1.59"/>
+    <path style="--i:9" d="M100.5 194.0h159.0" pathLength="3" stroke-dasharray="3" stroke-width="1.68"/>
+    <path style="--i:10" d="M93.5 206.5h173.0" pathLength="7" stroke-dasharray="1 1 1 1 1 1 1" stroke-width="1.77"/>
+    <path style="--i:11" d="M86.2 219.5h187.6" pathLength="3" stroke-dasharray="0 1 1 1" stroke-width="1.85"/>
+    <path style="--i:12" d="M78.6 233.0h202.7" pathLength="7" stroke-dasharray="3 1 3" stroke-width="1.94"/>
+    <path style="--i:13" d="M70.8 247.0h218.4" pathLength="11" stroke-dasharray="3 1 3 1 3" stroke-width="2.03"/>
+    <path style="--i:14" d="M62.7 261.5h234.6" pathLength="11" stroke-dasharray="3 1 3 1 3" stroke-width="2.11"/>
+    <path style="--i:15" d="M54.3 276.5h251.4" pathLength="5" stroke-dasharray="3 1 1" stroke-width="2.20"/>
+  </g>
+
+  <!-- name: IBM Plex Mono, outlined -->
+  <path fill="currentColor" d="M87.9 328.2V334.1Q87.9 334.8 87.9 335.4Q88 335.9 88.2 336.3Q88.3 336.7 88.7 336.9Q89.1 337.1 89.8 337.1Q90.5 337.1 90.9 336.9Q91.3 336.7 91.4 336.3Q91.6 335.9 91.7 335.4Q91.7 334.8 91.7 334.1V328.2H92.9V333.8Q92.9 334.9 92.8 335.7Q92.7 336.5 92.3 337.1Q92 337.6 91.4 337.9Q90.8 338.2 89.8 338.2Q88.8 338.2 88.2 337.9Q87.6 337.6 87.3 337.1Q86.9 336.5 86.8 335.7Q86.7 334.9 86.7 333.8V328.2ZM106.2 338.2Q104.9 338.2 104 337.7Q103.2 337.2 102.6 336.4L103.5 335.7Q104.1 336.5 104.7 336.8Q105.3 337.2 106.2 337.2Q107.3 337.2 107.8 336.7Q108.4 336.2 108.4 335.3Q108.4 334.6 108 334.2Q107.6 333.8 106.6 333.6L105.5 333.4Q104.8 333.3 104.3 333.1Q103.8 332.8 103.5 332.4Q103.2 332.1 103.1 331.7Q103 331.2 103 330.8Q103 329.4 103.8 328.7Q104.7 328.1 106.2 328.1Q107.4 328.1 108.2 328.5Q109 328.8 109.5 329.6L108.7 330.3Q108.3 329.7 107.7 329.4Q107.1 329.1 106.2 329.1Q105.2 329.1 104.7 329.5Q104.2 329.9 104.2 330.7Q104.2 331.4 104.6 331.8Q105 332.2 106 332.4L107 332.6Q107.8 332.7 108.2 333Q108.7 333.2 109 333.6Q109.3 333.9 109.5 334.4Q109.6 334.8 109.6 335.3Q109.6 336.6 108.7 337.4Q107.8 338.2 106.2 338.2ZM124.8 333.1V330H124.7L122.6 335L120.5 330H120.4V333.1V338H119.4V328.2H120.9L122.6 332.5H122.7L124.4 328.2H125.8V338H124.8ZM141.5 338 140.7 335.2H137.3L136.5 338H135.2L138.2 328.2H139.8L142.8 338ZM139.1 329.5H138.9L137.6 334.2H140.4ZM157.9 338 157.1 335.2H153.7L152.9 338H151.6L154.6 328.2H156.2L159.2 338ZM155.5 329.5H155.3L154 334.2H156.8ZM169.9 329.8H169.8V338H168.7V328.2H170.4L173.7 336.5H173.8V328.2H174.9V338H173.2ZM201.6 338V337.1H204V329.2H201.6V328.2H207.6V329.2H205.2V337.1H207.6V338ZM223.2 333.1V330H223.1L221 335L218.9 330H218.8V333.1V338H217.8V328.2H219.3L221 332.5H221.1L222.8 328.2H224.2V338H223.2ZM235.6 338H234.5V328.2H238Q239.4 328.2 240.1 329Q240.8 329.7 240.8 331Q240.8 332.2 240.2 332.9Q239.6 333.7 238.4 333.8L240.9 338H239.6L237.2 333.8H235.6ZM238 332.8Q238.7 332.8 239.1 332.5Q239.6 332.1 239.6 331.4V330.7Q239.6 330 239.1 329.6Q238.7 329.2 238 329.2H235.6V332.8ZM256.3 338 255.5 335.2H252.1L251.3 338H250L253 328.2H254.6L257.6 338ZM253.9 329.5H253.7L252.4 334.2H255.2ZM268.3 329.8H268.2V338H267.1V328.2H268.8L272.1 336.5H272.2V328.2H273.3V338H271.6Z"/>
+</svg>
