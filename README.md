@@ -13,7 +13,7 @@
 <picture><source media="(max-width: 960px)" srcset="assets/index-foot-narrow.svg"><img src="assets/index-foot.svg" width="100%" align="top" alt="Additional repos unlisted."></picture>
 </p>
 
-<a href="https://github.com/usmaanimran/suzeu-releases/releases/latest"><picture><source media="(max-width: 960px)" srcset="assets/release-narrow.svg"><img src="assets/release.svg" width="100%" align="top" alt="03, Release drop: Suzeu, a music client for Android, distributed as an APK. Open the latest release."></picture></a>
+<a href="https://github.com/usmaanimran/suzeu-releases/releases/latest"><picture><source media="(max-width: 960px)" srcset="assets/release-narrow.svg"><img src="assets/release.svg" width="100%" align="top" alt="03, Release: Suzeu, a music client for Android, distributed as an APK. Open the latest release."></picture></a>
 
 <picture><source media="(max-width: 960px)" srcset="assets/record-narrow.svg"><img src="assets/record.svg" width="100%" align="top" alt="04, Record. Codemania V6.0, national final, 9th overall. IEEEXtreme 19.0, 24 hours, top 10% globally. CyberQuest 2026, CTF, 26th. ModelX, AI/ML, university finalist."></picture>
 

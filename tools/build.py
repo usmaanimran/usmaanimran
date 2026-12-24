@@ -235,7 +235,7 @@ def release(w, r):
     wide = w == WIDE
     pad = 24 if wide else 16
     p = Panel(w, 206 if wide else 256)
-    p.head("03", "RELEASE DROP — SUZEU", pad)
+    p.head("03", "RELEASE — SUZEU", pad)
     bars = lambda x, y, gap, high: p.path("".join(f"M{n(x + i * gap)} {y}v-{n(2 + int(c, 16) / 15 * high)}" for i, c in enumerate(r["sha"])), ASH, 1, ' stroke-opacity=".75"')
     if wide:
         p.add(f'<path fill="{BONE}" d="M{pad} 83h8v8h-8z"/>')
